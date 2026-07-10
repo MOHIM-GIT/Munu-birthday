@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Munu ❤️ — Happy Birthday</title>
+<meta name="description" content="A cinematic little universe made for Munu's birthday.">
+<meta name="theme-color" content="#05030c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+
+<!-- ============ PERSISTENT COSMIC BACKGROUND ============ -->
+<div class="aurora"></div>
+<canvas id="bg-canvas"></canvas>
+<canvas id="petal-canvas"></canvas>
+<canvas id="firefly-canvas"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- ============ LOADER / LANDING SEQUENCE ============ -->
+<div id="loader">
+  <canvas id="loader-stars"></canvas>
+  <div class="loader-moon"></div>
+  <div class="loader-line" id="loaderLine"></div>
+  <div class="loader-name" id="loaderName">Munu ❤️</div>
+  <div class="loader-heart" id="loaderHeart">❤️</div>
+  <button class="enter-btn" id="enterBtn">Click to enter our little universe</button>
+</div>
+
+<!-- ============ TOP BAR ============ -->
+<div class="top-bar" id="topBar">
+  <div class="brand-mark">Munu ❤️</div>
+  <div class="top-right">
+    <div class="live-clock" id="liveClock"></div>
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      <div class="bars"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="none">
+  <source src="audio/song.mp3" type="audio/mpeg">
+</audio>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-photo-wrap" id="heroPhoto">
+        <img src="images/memory-2.jpg" alt="Munu">
+        <div class="hero-glow-ring"></div>
+        <span class="floating-heart" style="top:10%; left:8%;">❤️</span>
+        <span class="floating-heart" style="bottom:14%; right:10%; animation-delay:1.5s;">❤️</span>
+      </div>
+      <div class="hero-text">
+        <div class="eyebrow">A little universe, just for you</div>
+        <h1>Happy Birthday<span class="script">Munu ❤️</span></h1>
+        <p>Today the whole sky lights up a little brighter, because it's the day you were born. This is a small corner of the internet, built just to celebrate you.</p>
+        <a href="#timeline" class="glow-btn">Our Journey ❤️</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEMORY TIMELINE ============ -->
+  <section id="timeline">
+    <div class="section-head">
+      <div class="eyebrow" style="text-align:center;">Our Beautiful Memories</div>
+      <h2 class="section-title">Moments worth <em>freezing in time</em></h2>
+      <p>Every picture here is a heartbeat we shared. Tap any of them to relive it.</p>
+    </div>
+    <div class="timeline-grid" id="timelineGrid">
+      <!-- injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ============ LOVE COUNTER ============ -->
+  <section class="counter-section">
+    <div class="section-head">
+      <div class="eyebrow" style="text-align:center;">Still Counting</div>
+      <h2 class="section-title">We've been making memories for</h2>
+    </div>
+    <div class="counter-grid glass-card" style="padding:20px;">
+      <div class="counter-cell"><div class="counter-num" id="cDays">0</div><div class="counter-label">Days</div></div>
+      <div class="counter-cell"><div class="counter-num" id="cHours">0</div><div class="counter-label">Hours</div></div>
+      <div class="counter-cell"><div class="counter-num" id="cMins">0</div><div class="counter-label">Minutes</div></div>
+      <div class="counter-cell"><div class="counter-num" id="cSecs">0</div><div class="counter-label">Seconds</div></div>
+    </div>
+  </section>
+
+  <!-- ============ REASONS ============ -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" style="text-align:center;">A Few, Out of Many</div>
+      <h2 class="section-title">Reasons I <em>love you</em></h2>
+      <p>Hover a card to flip it.</p>
+    </div>
+    <div class="reasons-grid" id="reasonsGrid">
+      <!-- injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ============ SECRET LETTER ============ -->
+  <section class="letter-section">
+    <div class="section-head">
+      <div class="eyebrow" style="text-align:center;">For Your Eyes Only</div>
+      <h2 class="section-title">A Secret Letter</h2>
+      <p>Something I've been keeping folded away for you.</p>
+    </div>
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope">
+        <div class="letter-paper"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">❤️</div>
+      </div>
+      <div class="envelope-hint" id="envelopeHint">Tap the envelope to open</div>
+    </div>
+  </section>
+
+  <div class="letter-modal" id="letterModal">
+    <div class="letter-content">
+      <button class="letter-close" id="letterClose">✕</button>
+      <div class="l-greeting">Dear my cuteee Munuuu ❤️,</div>
+      <div class="l-body">Tomar jonno ak bosta valobasa ❤️
+
+Dekhte dekhte kotto ta poth chole elam eksathe.
+
+Tui jerokom achis, jerokom vabe chilish, setai amar sobcheye priyo.
+
+Kono din jai hoye jak, amake chere jash na.
+
+Jotoi jhamela hok, amra eksathe maniye nebo.
+
+Ektu moja.
+Ektu ador.
+Ektu rag.
+
+Onek onek valobasa.
+
+Kokhono rege jabo.
+Kokhono hasbo.
+Kintu konodin dure chole jash na.
+
+Ato kichur poreo jokhon eksathe achi,
+Ami mone kori eta God's Plan.
+
+Valo thak.
+Sustho thak.
+Tor sob swapno puron hok.
+
+Future e CodeLX ke onek onek dur niye jabi.
+Ami sobsomoy tor pashe achi.
+
+Khub khub valobasi toke.</div>
+      <div class="l-sign">Forever Yours,<br>Mohim ❤️ Megha</div>
+    </div>
+  </div>
+
+  <!-- ============ BIRTHDAY REVEAL ============ -->
+  <section class="birthday-section" id="birthday">
+    <div class="birthday-stage">
+
+      <div class="ask-btn-wrap" id="askBtnWrap">
+        <div class="eyebrow">One more thing</div>
+        <h2 class="section-title" style="margin-bottom:30px;">I have something to ask...</h2>
+        <button class="glow-btn" id="askBtn">Light the candles 🕯️</button>
+      </div>
+
+      <div class="cake-wrap" id="cakeWrap">
+        <svg class="cake-svg" viewBox="0 0 200 200" id="cakeSvg">
+          <!-- flames -->
+          <g id="flames">
+            <path class="flame" d="M60 60 C55 50 65 42 60 30 C75 42 70 55 65 60 Z" fill="#ffd27a"/>
+            <path class="flame" d="M100 55 C95 45 105 37 100 25 C115 37 110 50 105 55 Z" fill="#ffd27a"/>
+            <path class="flame" d="M140 60 C135 50 145 42 140 30 C155 42 150 55 145 60 Z" fill="#ffd27a"/>
+          </g>
+          <!-- candles -->
+          <rect x="57" y="60" width="6" height="20" fill="#fff8f0"/>
+          <rect x="97" y="55" width="6" height="25" fill="#fff8f0"/>
+          <rect x="137" y="60" width="6" height="20" fill="#fff8f0"/>
+          <!-- cake tiers -->
+          <rect x="30" y="80" width="140" height="34" rx="6" fill="#ff2f6d"/>
+          <rect x="30" y="80" width="140" height="10" rx="4" fill="#ffb6c9"/>
+          <rect x="15" y="114" width="170" height="46" rx="8" fill="#b81f4f"/>
+          <rect x="15" y="114" width="170" height="10" rx="4" fill="#ff2f6d"/>
+          <rect x="10" y="160" width="180" height="18" rx="4" fill="#2a0a1a"/>
+        </svg>
+        <div class="wish-typed" id="wishTyped"></div>
+        <div class="reveal-buttons">
+          <button class="glow-btn" id="blowBtn">Make a wish 🎂</button>
+        </div>
+      </div>
+
+      <div class="final-reveal" id="finalReveal">
+        <h2>Happy Birthday Munu ❤️</h2>
+        <p>You make every single year more beautiful. Here's to more laughter, more memories, and forever more us.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ QUOTES CAROUSEL ============ -->
+  <section class="quotes-section">
+    <div class="section-head">
+      <div class="eyebrow" style="text-align:center;">In Case You Forget</div>
+      <h2 class="section-title">Little truths</h2>
+    </div>
+    <div class="quote-track" id="quoteTrack"></div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </section>
+
+  <!-- ============ ENDING ============ -->
+  <section class="ending-section" id="ending">
+    <div class="ending-typed" id="endingTyped"></div>
+    <div class="ending-sign" id="endingSign">Mohim ❤️ Megha</div>
+    <div class="ending-heart">❤️</div>
+  </section>
+
+  <footer>made with ❤️ for Munu — happy birthday</footer>
+</main>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
